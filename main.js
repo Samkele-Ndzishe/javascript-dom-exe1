@@ -1,28 +1,13 @@
-// Grab the elements I need from the DOM
+// All elements I need from the DOM
 const spellArea = document.getElementById("spellArea");
 const generateButton = document.getElementById("generateButton");
 const resetButton = document.getElementById("resetButton");
 const ingredientsList = document.getElementById("ingredientsList");
 
-let countdownTimer = null;
-
-function getRandomColor() {
-    const r = Math.floor(Math.random() * 256);
-    const g = Math.floor(Math.random() * 256);
-    const b = Math.floor(Math.random() * 256);
-    return `rgb(${r}, ${g}, ${b})`;
-}
-
-// Picks a random li from the ingredients list and returns its text
-function getRandomIngredient() {
-    const ingredients = ingredientsList.querySelectorAll("li");
-    const randomIndex = Math.floor(Math.random() * ingredients.length);
-    return ingredients[randomIndex].textContent;
-}
-
-// Runs a 3-2-1 countdown, then shows the spell
+let countdownTimer;
+// Runs 3-2-1 countdown
 function generateSpell() {
-    // Stop any countdown already running and block extra clicks
+    // stop any countdown that already running and block extra clicks
     clearInterval(countdownTimer);
     generateButton.disabled = true;
 
@@ -34,23 +19,26 @@ function generateSpell() {
 
         if (count > 0) {
             spellArea.textContent = count;
-        } else {
-            clearInterval(countdownTimer);
-            spellArea.textContent = getRandomIngredient();
-            spellArea.style.backgroundColor = getRandomColor();
-            generateButton.disabled = false;
+            return;
         }
+
+        clearInterval(countdownTimer);
+
+        const ingredients = ingredientsList.querySelectorAll("li");
+        const randomIndex = Math.floor(Math.random() * ingredients.length);
+
+        spellArea.textContent = ingredients[randomIndex].textContent;
+        spellArea.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 75%)`;
+        generateButton.disabled = false;
     }, 1000);
 }
-
-// Clears the spell area and returns it to its default state
+// Clears the spell area 
 function resetSpell() {
     clearInterval(countdownTimer);
     spellArea.textContent = "";
     spellArea.style.backgroundColor = "";
     generateButton.disabled = false;
 }
-
-// Event listeners
+// Events Listeners
 generateButton.addEventListener("click", generateSpell);
 resetButton.addEventListener("click", resetSpell);
